@@ -3,7 +3,9 @@ __pycache__
 *.swp
 admin.json
 users.csv
+test-user-list.txt
 rooms.json
+test_rooms.json
 tokens.csv
 images
 venv
@@ -15,3 +17,6 @@ locust.csv_failures.csv
 locust.csv_stats.csv
 locust.csv_stats_history.csv
 locust.html
+
+# Environment variables with credentials
+.env
