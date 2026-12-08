@@ -12,15 +12,16 @@ repository = "https://github.com/circles-project/matrix-locust"
 keywords = ["matrix", "locust", "loadtest"]
 
 [tool.poetry.dependencies]
-python = "^3.9"
+python = "^3.14"
 locust = "2.17.0"
 matrix-nio = "0.21.2"
+# gevent = "^26"
 
 [tool.poetry.group.circles]
 optional = true
 
 [tool.poetry.group.circles.dependencies]
-cffi = "1.16.0"
+cffi = "*"
 
 [build-system]
 requires = ["poetry-core>=1.0.0",]
