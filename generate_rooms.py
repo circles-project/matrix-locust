@@ -3,6 +3,7 @@
 import os
 import sys
 import glob
+import argparse
 
 import csv
 import json
@@ -10,9 +11,17 @@ import random
 
 PARETO_ALPHA = 1.161 # 80/20 rule.  See also: https://en.wikipedia.org/wiki/Pareto_distribution#Relation_to_the_%22Pareto_principle%22
 
+parser = argparse.ArgumentParser(
+    description="Generates a list of matrix rooms and assign users to them. Store in a .csv file")
+
+parser.add_argument("-d", "--dir", type=str, default="data", nargs="?",
+                    help="Directory for users.csv and rooms file")
+
+args = parser.parse_args()
+
 # First load the roster of users from users.csv
 users = []
-with open("users.csv", "r") as csvfile:
+with open(f"{args.dir}/users.csv", "r") as csvfile:
   reader = csv.DictReader(csvfile)
   for row in reader:
     username = row["username"]
@@ -53,7 +62,7 @@ for i in range(num_rooms):
   room_members[room_name] = random.sample(users, num_members)
 
 # Save the room assignments to a file
-with open("rooms.json", "w") as jsonfile:
+with open(f"{args.dir}/rooms.json", "w") as jsonfile:
   jsonfile.write(json.dumps(room_members))
 
 # Analyze the set of room assignments from the users' point of view
